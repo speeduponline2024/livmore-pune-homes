@@ -63,7 +63,7 @@ export function Magnetic({ children, className = "" }: { children: ReactNode; cl
   return (
     <span
       ref={ref}
-      className={`inline-block transition-transform duration-500 ease-[var(--ease-lux)] ${className}`}
+      className={`${className.includes("hidden") ? "" : "inline-block "}transition-transform duration-500 ease-[var(--ease-lux)] ${className}`}
       onMouseMove={(e) => { const r = ref.current!.getBoundingClientRect(); ref.current!.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.25}px)`; }}
       onMouseLeave={() => { ref.current!.style.transform = ""; }}
     >{children}</span>
