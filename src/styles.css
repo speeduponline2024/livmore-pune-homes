@@ -281,8 +281,8 @@
 
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease-lux), transform 1.1s var(--ease-lux); }
 .reveal.in { opacity: 1; transform: none; }
-.clip-reveal { clip-path: inset(100% 0 0 0); transition: clip-path 1.6s var(--ease-lux); }
-.clip-reveal.in { clip-path: inset(0 0 0 0); }
+.clip-reveal > * { clip-path: inset(100% 0 0 0); transition: clip-path 1.6s var(--ease-lux); }
+.clip-reveal.in > * { clip-path: inset(0 0 0 0); }
 .line-mask { display: block; overflow: hidden; }
 .line-mask > span { display: block; transform: translateY(105%); transition: transform 1.2s var(--ease-lux); }
 .in .line-mask > span, .line-mask.in > span { transform: none; }
