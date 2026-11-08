@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "@tanstack/react-router";
 import { projects, WHATSAPP, type Project } from "@/data/projects";
 import { Magnetic, IconSearch, IconWhatsApp, IconPin, IconClose } from "@/components/lux";
@@ -76,6 +77,8 @@ export function FindBar() {
   const [docked, setDocked] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const anchor = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const count = useMemo(() => countMatches(f), [f]);
@@ -114,10 +117,10 @@ export function FindBar() {
       </button>
       <TrustRow />
 
-      {sheet && <Sheet {...shared} onClose={() => setSheet(false)} />}
+      {sheet && createPortal(<Sheet {...shared} onClose={() => setSheet(false)} />, document.body)}
 
       {/* docked compact */}
-      <div className={`fixed inset-x-0 top-[76px] z-40 hidden px-[var(--space-gutter)] transition-all duration-500 ease-[var(--ease-lux)] md:block ${docked ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`} aria-hidden={!docked}>
+      {mounted && createPortal(<div className={`fixed inset-x-0 top-[76px] z-40 hidden px-[var(--space-gutter)] transition-all duration-500 ease-[var(--ease-lux)] md:block ${docked ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`} aria-hidden={!docked}>
         <div className="mx-auto max-w-[1100px]">
           {dockOpen ? (
             <Bar {...shared} id="dock" compact />
@@ -131,7 +134,7 @@ export function FindBar() {
             </button>
           )}
         </div>
-      </div>
+      </div>, document.body)}
     </div>
   );
 }
