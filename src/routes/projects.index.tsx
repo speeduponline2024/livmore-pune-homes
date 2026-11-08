@@ -40,7 +40,10 @@ function Projects() {
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    setCat(p.get("cat") ?? ""); setLoc(p.get("loc") ?? "");
+    setCat(p.get("cat") ?? ""); setLoc((p.get("loc") ?? "").split(",")[0] ?? "");
+    const mn = Number(p.get("min")), mx = Number(p.get("max"));
+    if (mn >= MIN && mn < MAX) setLo(mn);
+    if (mx > MIN && mx <= MAX) setHi(mx);
     const t = setTimeout(() => setLoading(false), 700);
     return () => clearTimeout(t);
   }, []);
