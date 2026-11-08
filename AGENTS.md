@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Shared UI primitives (header, footer, lead form, project card, reveal/motion helpers) live in src/components/lux.tsx and project mock data in src/data/projects.ts; keeps all three pages on one design system.

@@ -336,7 +336,7 @@ export function ProjectCard({ p, tone = "light", onEnquire }: { p: Project; tone
       </Link>
       <div className="mt-6 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="truncate text-2xl md:text-3xl">{p.name}</h3>
+          <h3 className="text-2xl leading-tight md:text-3xl">{p.name}</h3>
           <p className={`mt-1 flex items-center gap-1.5 text-sm ${dark ? "text-pearl/70" : "text-navy/70"}`}><IconPin className={`h-3.5 w-3.5 ${dark ? "text-champagne" : "text-champagne-deep"}`} />{p.location} · {p.configLabel}</p>
         </div>
         <div className="shrink-0 text-right">
