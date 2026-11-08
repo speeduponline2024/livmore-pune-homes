@@ -85,7 +85,7 @@ export function FindBar() {
 
   useEffect(() => {
     const el = anchor.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => { const past = !e.isIntersecting && e.boundingClientRect.top < 0; setDocked(past); if (!past) setDockOpen(false); });
+    const io = new IntersectionObserver(([e]) => { if (!e) return; const past = !e.isIntersecting && e.boundingClientRect.top < 0; setDocked(past); if (!past) setDockOpen(false); });
     io.observe(el); return () => io.disconnect();
   }, []);
 
@@ -148,7 +148,7 @@ function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
       <span className="absolute inset-y-1 left-1 rounded-full bg-champagne/15 ring-1 ring-champagne/50 transition-transform duration-500 ease-[var(--ease-lux)]" style={{ width: "calc((100% - 0.5rem) / 3)", transform: `translateX(${i * 100}%)` }} aria-hidden />
       {TABS.map((t) => (
         <button key={t} role="tab" aria-selected={t === tab} onClick={() => onTab(t)}
-          onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const n = TABS[(i + (e.key === "ArrowRight" ? 1 : 2)) % 3]; onTab(n); } }}
+          onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const n = TABS[(i + (e.key === "ArrowRight" ? 1 : 2)) % 3]; if (n) onTab(n); } }}
           className={`fb-focus relative z-[1] rounded-full px-2 py-2.5 text-[0.6rem] md:px-5 md:py-2 md:text-[0.7rem] font-semibold tracking-[0.2em] whitespace-nowrap uppercase transition-colors duration-500 ${t === tab ? "text-champagne" : "text-pearl/60 hover:text-pearl"}`}>
           {t}
         </button>
@@ -234,7 +234,7 @@ function Panel({ id, label, children, wide, align, onEsc }: { id: string; label:
     if (!opts.length) return;
     e.preventDefault();
     const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
-    opts[(i + d + opts.length) % opts.length].focus();
+    opts[(i + d + opts.length) % opts.length]?.focus();
   };
   return (
     <div id={id} role="dialog" aria-label={label} onKeyDown={onKey}
@@ -364,8 +364,8 @@ function Sheet({ f, setF, count, loading, search, onClose }: Shared & { onClose:
       <div className="fb-fade absolute inset-0 bg-ink/70 backdrop-blur-sm" onClick={onClose} />
       <div className="fb-sheet absolute inset-x-0 bottom-0 flex h-[92svh] flex-col rounded-t-[24px]" style={{ transform: `translateY(${dy}px)`, transition: start.current == null ? "transform .35s var(--ease-lux)" : "none" }}>
         <div className="touch-none px-5 pt-3 pb-2"
-          onTouchStart={(e) => { start.current = e.touches[0].clientY; }}
-          onTouchMove={(e) => { if (start.current != null) setDy(Math.max(0, e.touches[0].clientY - start.current)); }}
+          onTouchStart={(e) => { start.current = e.touches[0]?.clientY ?? null; }}
+          onTouchMove={(e) => { if (start.current != null) setDy(Math.max(0, (e.touches[0]?.clientY ?? start.current) - start.current)); }}
           onTouchEnd={() => { start.current = null; if (dy > 110) onClose(); else setDy(0); }}>
           <span className="mx-auto block h-1 w-10 rounded-full bg-pearl/30" />
           <div className="mt-4 flex items-center justify-between">
