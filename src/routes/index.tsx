@@ -7,8 +7,9 @@ import interior from "@/assets/interior-living.jpg";
 import { projects, RERA, WHATSAPP } from "@/data/projects";
 import {
   Reveal, Headline, Counter, Eyebrow, Magnetic, Spotlight, Blueprint, LeadForm, ProjectCard, Section,
-  IconArrow, IconWhatsApp, IconSearch, IconCompass, IconShield, IconLayers, IconKey, IconArch,
+  IconArrow, IconWhatsApp, IconCompass, IconShield, IconLayers, IconKey, IconArch,
 } from "@/components/lux";
+import { FindBar } from "@/components/find-bar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -67,29 +68,9 @@ function Hero() {
       </div>
 
       <div className="relative z-[2] mx-auto mt-14 max-w-[1440px] px-[var(--space-gutter)]">
-        <Reveal delay={700}><FindBar /></Reveal>
-        <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xs tracking-[0.18em] text-pearl/70 uppercase">
-          <li><span className="text-champagne">◆</span> RERA Registered</li>
-          <li><span className="num text-base text-champagne">7%</span> Average ROI</li>
-          <li><span className="num text-base text-champagne">80%</span> NRI Clients</li>
-        </ul>
+        <FindBar />
       </div>
     </Spotlight>
-  );
-}
-
-function FindBar() {
-  const sel = "field !border-0 !py-1 bg-transparent text-pearl [&>option]:text-navy";
-  return (
-    <form action="/projects" className="glass grid grid-cols-2 gap-px overflow-hidden rounded-3xl md:grid-cols-[1fr_1fr_1.2fr_auto] md:rounded-full">
-      <label className="px-6 py-4"><span className="eyebrow block text-champagne">Type</span>
-        <select name="cat" className={sel}><option value="">Any</option><option>Residential</option><option>Commercial</option><option>Land & Industrial</option></select></label>
-      <label className="px-6 py-4 md:border-l md:border-[var(--hairline)]"><span className="eyebrow block text-champagne">Location</span>
-        <select name="loc" className={sel}><option value="">All Pune</option>{["Narhe", "Baner", "Balewadi", "Hinjewadi", "Chakan"].map((l) => <option key={l}>{l}</option>)}</select></label>
-      <label className="col-span-2 px-6 py-4 md:col-span-1 md:border-l md:border-[var(--hairline)]"><span className="eyebrow block text-champagne">Budget</span>
-        <select name="budget" className={sel}><option value="">₹78L – ₹5Cr</option><option>₹78L – ₹1.5Cr</option><option>₹1.5Cr – ₹3Cr</option><option>₹3Cr – ₹5Cr</option></select></label>
-      <button className="btn-foil col-span-2 m-2 md:col-span-1"><IconSearch className="h-4 w-4" />Search</button>
-    </form>
   );
 }
 

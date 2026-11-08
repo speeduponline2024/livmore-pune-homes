@@ -311,3 +311,50 @@ input[type="range"].lux-range::-moz-range-thumb { pointer-events: auto; width: 1
   .draw path, .draw line, .draw circle, .draw rect { stroke-dashoffset: 0; transition: none; }
   *, *::before { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Find bar (hero concierge search) ---------- */
+.fb-shell {
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+  backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  box-shadow: 0 0 40px -6px color-mix(in srgb, var(--champagne) 8%, transparent), inset 0 1px 0 color-mix(in srgb, var(--pearl) 8%, transparent);
+}
+.fb-shell::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, var(--champagne-light), var(--champagne), var(--champagne-deep));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.25; transition: opacity 0.4s var(--ease-lux);
+}
+.fb-shell.is-active::before, .fb-shell:focus-within::before { opacity: 0.6; }
+.fb-divider::before {
+  content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--champagne) 45%, transparent), transparent);
+}
+.fb-field:hover { background: color-mix(in srgb, var(--pearl) 4%, transparent); }
+.fb-field.is-open { background: color-mix(in srgb, var(--champagne) 10%, transparent); box-shadow: inset 0 0 0 1px var(--champagne); opacity: 1; }
+.fb-focus { outline: none; }
+.fb-focus:focus-visible { box-shadow: 0 0 0 1px var(--champagne), 0 0 0 4px color-mix(in srgb, var(--champagne) 22%, transparent); }
+.fb-panel {
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in srgb, var(--champagne) 30%, transparent);
+  box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--ink) 80%, transparent);
+  animation: fb-pop 180ms var(--ease-lux) both; transform-origin: top center;
+}
+.fb-opt { position: relative; }
+.fb-opt:hover, .fb-opt:focus-visible { background: color-mix(in srgb, var(--champagne) 10%, transparent); }
+.fb-opt:hover::after, .fb-opt:focus-visible::after { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 2px; border-radius: 2px; background: var(--champagne); }
+.fb-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--champagne) 30%, transparent); }
+.fb-sheet { background: color-mix(in srgb, var(--ink) 94%, transparent); backdrop-filter: blur(24px); border-top: 1px solid color-mix(in srgb, var(--champagne) 30%, transparent); animation: fb-up 0.4s var(--ease-lux) both; }
+.fb-enter .fb-item { animation: fb-rise 0.7s var(--ease-lux) both; }
+.fb-enter { animation: fb-rise 0.8s var(--ease-lux) both; }
+.fb-fade { animation: fb-fadein 0.3s ease both; }
+.fb-spin { animation: fb-rot 0.8s linear infinite; }
+@keyframes fb-pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes fb-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fb-up { from { transform: translateY(100%); } }
+@keyframes fb-fadein { from { opacity: 0; } }
+@keyframes fb-rot { to { transform: rotate(360deg); } }
