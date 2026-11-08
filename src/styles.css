@@ -338,7 +338,7 @@ input[type="range"].lux-range::-moz-range-thumb { pointer-events: auto; width: 1
 .fb-focus { outline: none; }
 .fb-focus:focus-visible { box-shadow: 0 0 0 1px var(--champagne), 0 0 0 4px color-mix(in srgb, var(--champagne) 22%, transparent); }
 .fb-panel {
-  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  background: color-mix(in srgb, var(--ink) 96%, transparent);
   backdrop-filter: blur(22px);
   border: 1px solid color-mix(in srgb, var(--champagne) 30%, transparent);
   box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--ink) 80%, transparent);

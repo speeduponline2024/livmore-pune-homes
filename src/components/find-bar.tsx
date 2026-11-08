@@ -144,12 +144,12 @@ const Dot = () => <span className="h-1 w-1 rounded-full bg-champagne/70" aria-hi
 function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
   const i = TABS.indexOf(tab);
   return (
-    <div role="tablist" aria-label="Property category" className="fb-shell relative mb-4 inline-grid grid-cols-3 rounded-full p-1">
+    <div role="tablist" aria-label="Property category" className="fb-shell relative mb-4 grid w-full grid-cols-3 rounded-full p-1 md:inline-grid md:w-auto">
       <span className="absolute inset-y-1 left-1 rounded-full bg-champagne/15 ring-1 ring-champagne/50 transition-transform duration-500 ease-[var(--ease-lux)]" style={{ width: "calc((100% - 0.5rem) / 3)", transform: `translateX(${i * 100}%)` }} aria-hidden />
       {TABS.map((t) => (
         <button key={t} role="tab" aria-selected={t === tab} onClick={() => onTab(t)}
           onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const n = TABS[(i + (e.key === "ArrowRight" ? 1 : 2)) % 3]; onTab(n); } }}
-          className={`fb-focus relative z-[1] rounded-full px-5 py-2 text-[0.7rem] font-semibold tracking-[0.2em] whitespace-nowrap uppercase transition-colors duration-500 ${t === tab ? "text-champagne" : "text-pearl/60 hover:text-pearl"}`}>
+          className={`fb-focus relative z-[1] rounded-full px-2 py-2.5 text-[0.6rem] md:px-5 md:py-2 md:text-[0.7rem] font-semibold tracking-[0.2em] whitespace-nowrap uppercase transition-colors duration-500 ${t === tab ? "text-champagne" : "text-pearl/60 hover:text-pearl"}`}>
           {t}
         </button>
       ))}
