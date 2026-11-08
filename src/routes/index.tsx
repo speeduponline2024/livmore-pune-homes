@@ -46,7 +46,7 @@ function Home() {
 
 function Hero() {
   return (
-    <Spotlight as="section" className="mesh grain min-h-[100svh] overflow-hidden pt-28 pb-16 md:pt-32">
+    <Spotlight as="section" className="mesh grain relative z-10 min-h-[100svh] overflow-x-clip pt-28 pb-16 md:pt-32">
       <div className="relative z-[2] mx-auto grid max-w-[1440px] items-center gap-12 px-[var(--space-gutter)] lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal><Eyebrow>Livmore Realtors LLP · Pune</Eyebrow></Reveal>
