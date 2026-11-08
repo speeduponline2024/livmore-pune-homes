@@ -248,7 +248,7 @@ export function LeadForm({ tone = "dark", cta = "Request a call back", source = 
   const [code, setCode] = useState("+91");
   const [phone, setPhone] = useState("");
   const [persona, setPersona] = useState("");
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [touched, setTouched] = useState<{ name?: boolean; phone?: boolean; persona?: boolean }>({});
   const [done, setDone] = useState(false);
   const [utm, setUtm] = useState<Record<string, string>>({});
   useEffect(() => {
