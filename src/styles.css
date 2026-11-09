@@ -358,3 +358,62 @@ input[type="range"].lux-range::-moz-range-thumb { pointer-events: auto; width: 1
 @keyframes fb-up { from { transform: translateY(100%); } }
 @keyframes fb-fadein { from { opacity: 0; } }
 @keyframes fb-rot { to { transform: rotate(360deg); } }
+
+/* ---------- About: editorial trust ---------- */
+:root {
+  --about-image-shade: linear-gradient(90deg, color-mix(in srgb, var(--ink) 86%, transparent), color-mix(in srgb, var(--ink) 24%, transparent) 70%), linear-gradient(0deg, color-mix(in srgb, var(--ink) 66%, transparent), transparent 50%);
+  --about-monogram-surface: linear-gradient(145deg, color-mix(in srgb, var(--navy) 88%, var(--pearl)), var(--ink));
+  --about-award-surface: linear-gradient(150deg, color-mix(in srgb, var(--champagne) 8%, var(--ink)), var(--ink));
+  --about-award-glow: 0 0 32px color-mix(in srgb, var(--champagne) 9%, transparent);
+}
+.about-page h1, .about-page h2, .about-page h3 { letter-spacing: 0; }
+.about-hero { min-height: 680px; height: calc(100svh - 40px); max-height: 900px; padding-top: 100px; overflow: hidden; }
+.about-hero-image { position: absolute; inset: 106px var(--space-gutter) 32px 23%; }
+.about-skyline { height: 100%; position: relative; border-radius: 50% 50% 4px 4px / 65% 65% 4px 4px; }
+.about-skyline::after { content: ""; position: absolute; inset: 0; background: var(--about-image-shade); }
+.about-skyline img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; animation: about-cinema 26s ease-in-out infinite alternate; }
+.about-hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; height: calc(100% - 32px); max-width: 1440px; margin: auto; padding: 50px var(--space-gutter); }
+.about-hero-copy h1 { max-width: 860px; }
+.about-image-note { position: absolute; right: calc(var(--space-gutter) + 20px); bottom: 48px; z-index: 2; max-width: 300px; font-size: 10px; color: color-mix(in srgb, var(--pearl) 70%, transparent); }
+.about-story { min-height: 620px; padding: 90px 0; }
+.about-timeline { display: flex; gap: 0; margin-top: 64px; padding-inline: var(--space-gutter); }
+.about-milestone { position: relative; flex: 0 0 38%; min-width: 320px; padding-right: 55px; }
+.about-milestone::after { content: ""; position: absolute; top: 53px; height: 1px; left: 0; right: 0; background: var(--hairline); }
+.about-milestone:last-child::after { right: 55px; }
+.about-timeline-dot { position: relative; z-index: 2; display: block; width: 9px; height: 9px; margin-top: 27px; background: var(--champagne); border-radius: 50%; }
+.about-monogram { background: var(--about-monogram-surface); border: 1px solid var(--hairline); }
+.about-bio-content { padding-top: 8px; }
+.about-leader summary::marker { color: var(--champagne); }
+.about-comparison { table-layout: fixed; }
+.about-comparison th { padding: 20px 24px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; border-bottom: 1px solid var(--border); }
+.about-comparison th:last-child { background: var(--navy); color: var(--pearl); }
+.about-comparison td { padding: 25px 24px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.about-comparison td:last-child { background: var(--navy-tint); }
+.about-award-slot { background: var(--about-award-surface); border: 1px solid var(--hairline); transition: box-shadow 600ms var(--ease-lux); }
+.about-award:hover .about-award-slot { box-shadow: var(--about-award-glow); }
+.about-voice { animation: fb-rise 900ms var(--ease-lux); }
+@keyframes about-cinema { from { transform: scale(1); } to { transform: scale(1.055); } }
+@media (hover: hover) {
+  .about-leader-bio:not([open]) .about-bio-content { display: none; }
+  .about-leader:hover .about-leader-bio .about-bio-content { display: block; }
+}
+@media (max-width: 1023px) {
+  .about-timeline { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 24px; }
+  .about-milestone { flex-basis: 60%; scroll-snap-align: center; }
+}
+@media (max-width: 639px) {
+  .about-hero { min-height: 660px; height: calc(100svh - 28px); }
+  .about-hero-image { inset: 100px 20px 28px 20px; }
+  .about-skyline { border-radius: 50% 50% 4px 4px / 35% 35% 4px 4px; }
+  .about-hero-copy { padding-top: 85px; padding-bottom: 80px; }
+  .about-hero-copy h1 { font-size: 48px; }
+  .about-image-note { right: 35px; bottom: 41px; font-size: 9px; }
+  .about-story { padding-block: 75px; min-height: 540px; }
+  .about-milestone { flex-basis: 86%; min-width: 280px; padding-right: 30px; }
+  .about-comparison th, .about-comparison td { padding-inline: 14px; }
+  .about-comparison td .font-display { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-skyline img, .about-voice { animation: none; }
+  .about-manifesto-word { opacity: 1; }
+}

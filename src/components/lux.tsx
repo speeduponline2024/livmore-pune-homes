@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { PHONE, PHONE_TEL, WHATSAPP, EMAIL, RERA, formatPrice, type Project } from "@/data/projects";
 
 /* ---------- Observe-once reveal ---------- */
@@ -134,7 +134,7 @@ export function Logo({ tone = "light" }: { tone?: "light" | "navy" }) {
 /* ---------- Header ---------- */
 const NAV = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/#services" },
   { label: "Projects", href: "/projects" },
   { label: "For Investors", href: "/#investors" },
@@ -143,6 +143,7 @@ const NAV = [
 ];
 
 export function Header() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -156,7 +157,7 @@ export function Header() {
         <Link to="/" aria-label="Livmore Realtors home"><Logo /></Link>
         <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-8 text-[0.8rem] tracking-wide text-pearl/80">
-            {NAV.map((n) => <li key={n.label}><a href={n.href} className="transition-colors hover:text-champagne">{n.label}</a></li>)}
+            {NAV.map((n) => <li key={n.label}>{n.label === "About" ? <Link to="/about" aria-current={pathname === "/about" ? "page" : undefined} className={`transition-colors hover:text-champagne ${pathname === "/about" ? "border-b border-champagne pb-2" : ""}`}>{n.label}</Link> : <a href={n.href} className="transition-colors hover:text-champagne">{n.label}</a>}</li>)}
           </ul>
         </nav>
         <div className="flex items-center gap-5">
@@ -170,7 +171,7 @@ export function Header() {
       {open && (
         <nav className="border-t border-[var(--hairline)] px-[var(--space-gutter)] pb-8 pt-4 xl:hidden">
           <ul className="space-y-1">
-            {NAV.map((n) => <li key={n.label}><a onClick={() => setOpen(false)} href={n.href} className="block py-2 font-display text-3xl text-pearl">{n.label}</a></li>)}
+            {NAV.map((n) => <li key={n.label}>{n.label === "About" ? <Link to="/about" onClick={() => setOpen(false)} aria-current={pathname === "/about" ? "page" : undefined} className={`block py-2 font-display text-3xl ${pathname === "/about" ? "text-champagne" : "text-pearl"}`}>{n.label}</Link> : <a onClick={() => setOpen(false)} href={n.href} className="block py-2 font-display text-3xl text-pearl">{n.label}</a>}</li>)}
           </ul>
         </nav>
       )}
