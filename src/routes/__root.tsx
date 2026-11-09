@@ -143,7 +143,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
-      <ContactDock hideMobile={pathname.startsWith("/projects/")} />
+      <ContactDock hideMobile={pathname.startsWith("/projects/") || pathname === "/investors"} />
     </QueryClientProvider>
   );
 }

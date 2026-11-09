@@ -479,3 +479,79 @@ input[type="range"].lux-range::-moz-range-thumb { pointer-events: auto; width: 1
   .services-panel-image { align-self: center; width: 70%; max-width: 280px; }
   .service-advisor-link { white-space: normal; }
 }
+
+/* ---------- Investors: private wealth desk ---------- */
+:root {
+  --investor-hero-glow: radial-gradient(ellipse at 75% 45%, color-mix(in srgb, var(--champagne) 10%, transparent), transparent 65%);
+  --investor-stat-surface: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+.investors-page h1, .investors-page h2, .investors-page h3 { letter-spacing: 0; }
+.inv-shell { max-width: 1440px; margin-inline: auto; padding-inline: var(--space-gutter); }
+.inv-hero { padding: 132px 0 30px; background-image: var(--investor-hero-glow); }
+.inv-hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 70px; align-items: center; }
+.inv-hero-visual { position: relative; width: 100%; max-width: 350px; justify-self: end; margin-right: 20px; }
+.inv-stat-card { position: absolute; left: -65px; bottom: 35px; width: 290px; padding: 25px; border-radius: 4px; background: var(--investor-stat-surface); }
+.inv-photo-label { position: absolute; bottom: 8px; left: 10px; right: 10px; padding: 6px; background: var(--service-image-caption); color: var(--pearl); font-size: 9px; line-height: 1.4; text-align: center; }
+.inv-persona { display: flex; flex-direction: column; align-items: start; justify-content: space-between; gap: 22px; padding: 28px; min-height: 220px; border: 1px solid var(--border); border-radius: 4px; text-align: left; color: var(--navy); }
+.inv-persona:hover, .inv-persona.is-selected { background: var(--navy-tint); border-color: var(--navy); }
+.inv-pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inv-pillar { display: flex; gap: 26px; padding: 36px 28px 36px 0; border-top: 1px solid var(--hairline); }
+.inv-pillar:nth-child(even) { padding-left: 36px; border-left: 1px solid var(--hairline); }
+.inv-highlight { background: var(--service-match); }
+.inv-tabs { display: flex; justify-content: start; height: auto; gap: 8px; overflow-x: auto; background: transparent; padding: 4px; border-radius: 0; scrollbar-width: thin; }
+.inv-tab { flex: 0 0 auto; min-height: 48px; padding: 12px 24px; border: 1px solid var(--hairline); border-radius: 999px; color: var(--pearl); }
+.inv-tab[data-state=active] { background: var(--champagne); color: var(--ink); box-shadow: none; }
+.inv-offer-panel { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 65px; padding: 48px; border-radius: 4px; align-items: center; }
+.inv-offer-panel[data-state=inactive] { display: none; }
+.inv-offer-image { max-width: 290px; width: 100%; justify-self: end; }
+.inv-image-pending { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; height: 100%; background: var(--service-placeholder); color: var(--pearl); }
+.inv-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--border); }
+.inv-proof > div { padding: 30px 24px; border-right: 1px solid var(--border); transition: background 400ms; }
+.inv-proof > div:last-child { border-right: 0; }
+.inv-proof-focus { background: var(--navy-tint); }
+.inv-estimator { border-top: 1px solid var(--border); padding-top: 40px; }
+.inv-estimator [role=slider] { width: 24px; height: 24px; }
+.inv-estimate-result { background: var(--navy); color: var(--pearl); padding: 32px; border-radius: 4px; }
+.inv-clocks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--hairline); }
+.inv-clocks > div { padding: 28px 20px; border-right: 1px solid var(--hairline); }
+.inv-clocks > div:last-child { border-right: 0; }
+.inv-journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.inv-journey > li { border-top: 1px solid var(--hairline); padding: 18px 22px 0 0; }
+.inv-booking-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 60px; align-items: start; }
+.inv-booking-card { padding: 36px; border-radius: 4px; color: var(--pearl); }
+.inv-time { color-scheme: dark; }
+.inv-error { margin-top: 8px; color: var(--champagne-light); font-size: 12px; }
+.inv-mobile-book { display: none; }
+.investors-page input:focus-visible { outline: 1px solid var(--champagne); outline-offset: 4px; }
+@media (max-width: 1023px) {
+  .inv-hero-grid { gap: 30px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
+  .inv-hero h1 { font-size: 52px; }
+  .inv-hero-visual { margin-right: 0; }
+  .inv-stat-card { left: -35px; width: 260px; padding: 20px; bottom: 25px; }
+  .inv-offer-panel { padding: 30px; gap: 35px; }
+  .inv-booking-grid { gap: 32px; }
+  .inv-booking-card { padding: 24px; }
+  .inv-clocks > div { padding-inline: 12px; }
+}
+@media (max-width: 767px) {
+  .inv-hero { padding-top: 115px; }
+  .inv-hero-grid { grid-template-columns: 1fr; gap: 45px; }
+  .inv-hero h1 { font-size: 48px; }
+  .inv-hero-visual { width: 75%; max-width: 310px; justify-self: center; padding-bottom: 100px; }
+  .inv-stat-card { left: -20px; bottom: 25px; width: 260px; }
+  .inv-pillars, .inv-offer-panel, .inv-booking-grid { grid-template-columns: 1fr; }
+  .inv-pillar, .inv-pillar:nth-child(even) { padding: 28px 0; border-left: 0; gap: 20px; }
+  .inv-offer-panel { padding: 25px; gap: 40px; }
+  .inv-offer-image { width: 75%; justify-self: center; }
+  .inv-proof { grid-template-columns: 1fr; }
+  .inv-proof > div { border-right: 0; border-bottom: 1px solid var(--border); }
+  .inv-proof > div:last-child { border-bottom: 0; }
+  .inv-clocks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .inv-clocks > div { flex: 0 0 43%; scroll-snap-align: start; padding-inline: 20px; }
+  .inv-journey { grid-template-columns: 1fr; }
+  .inv-journey > li { display: flex; gap: 20px; border-top: 0; border-left: 1px solid var(--hairline); padding: 18px; }
+  .inv-journey > li p { margin-top: 0; }
+  .inv-estimate-result { padding: 25px; }
+  .inv-booking-grid { gap: 45px; }
+  .inv-mobile-book { display: block; position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 40; border-radius: 999px; padding: 4px; }
+}
