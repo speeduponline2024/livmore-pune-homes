@@ -11,6 +11,6 @@
 - [x] Test desktop/mobile navigation, modal validation and service context.
 
 # Investors page
-- [ ] Build private-wealth page with audience-aware offers and proof.
-- [ ] Add illustrative estimator, live world clocks and session request form.
-- [ ] Connect navigation and verify desktop/mobile flows and return rules.
+- [x] Build private-wealth page with audience-aware offers and proof.
+- [x] Add illustrative estimator, live world clocks and session request form.
+- [x] Connect navigation and verify desktop/mobile flows and return rules.
