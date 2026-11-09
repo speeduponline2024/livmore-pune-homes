@@ -23,4 +23,8 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/services").at(-1)?.routeId).toBe("/services");
   });
+  it("opens the dedicated Investors page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/investors").at(-1)?.routeId).toBe("/investors");
+  });
 });
