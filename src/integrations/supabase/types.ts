@@ -14,13 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_rate_limits: {
+        Row: {
+          attempts: number
+          key: string
+          window_start: string
+        }
+        Insert: {
+          attempts?: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      contact_submissions: {
+        Row: {
+          advertising_choice: Json
+          created_at: string
+          email: string | null
+          first_name: string
+          id: string
+          last_name: string
+          persona: string
+          phone: string
+          privacy_accepted_at: string
+          privacy_version: string
+          project: string | null
+          request_id: string
+          requirements: string | null
+          service: string | null
+          source: string | null
+          timeline: string
+          timezone: string | null
+          utm: Json
+        }
+        Insert: {
+          advertising_choice?: Json
+          created_at?: string
+          email?: string | null
+          first_name: string
+          id?: string
+          last_name: string
+          persona: string
+          phone: string
+          privacy_accepted_at?: string
+          privacy_version: string
+          project?: string | null
+          request_id: string
+          requirements?: string | null
+          service?: string | null
+          source?: string | null
+          timeline: string
+          timezone?: string | null
+          utm?: Json
+        }
+        Update: {
+          advertising_choice?: Json
+          created_at?: string
+          email?: string | null
+          first_name?: string
+          id?: string
+          last_name?: string
+          persona?: string
+          phone?: string
+          privacy_accepted_at?: string
+          privacy_version?: string
+          project?: string | null
+          request_id?: string
+          requirements?: string | null
+          service?: string | null
+          source?: string | null
+          timeline?: string
+          timezone?: string | null
+          utm?: Json
+        }
+        Relationships: []
+      }
+      visitor_consents: {
+        Row: {
+          advertising: boolean
+          analytics: boolean
+          gpc: boolean
+          id: string
+          recorded_at: string
+          region: string
+          version: string
+          visitor_id: string
+        }
+        Insert: {
+          advertising: boolean
+          analytics: boolean
+          gpc?: boolean
+          id?: string
+          recorded_at?: string
+          region: string
+          version: string
+          visitor_id: string
+        }
+        Update: {
+          advertising?: boolean
+          analytics?: boolean
+          gpc?: boolean
+          id?: string
+          recorded_at?: string
+          region?: string
+          version?: string
+          visitor_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      contact_allow_request: { Args: { p_key: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
