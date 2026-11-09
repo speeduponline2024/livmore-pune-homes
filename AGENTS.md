@@ -31,3 +31,4 @@ use the editor.
 
 - Shared UI primitives (header, footer, lead form, project card, reveal/motion helpers) live in src/components/lux.tsx and project mock data in src/data/projects.ts; keeps all three pages on one design system.
 - About uses a dedicated /about content route, shared luxury primitives and bracketed pending content in src/data/about.ts; preserves existing pages and separates unapproved claims from published facts.
+- Services uses /services with scope and audience mapping in src/data/services.ts and a service-context consultation dialog; requests hand off explicitly to WhatsApp until a persistent lead destination is connected.
