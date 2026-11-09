@@ -19,4 +19,8 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/about").at(-1)?.routeId).toBe("/about");
   });
+  it("opens the dedicated Services page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/services").at(-1)?.routeId).toBe("/services");
+  });
 });

@@ -135,7 +135,7 @@ export function Logo({ tone = "light" }: { tone?: "light" | "navy" }) {
 const NAV = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "For Investors", href: "/#investors" },
   { label: "Blog", href: "/#insights" },
@@ -157,7 +157,7 @@ export function Header() {
         <Link to="/" aria-label="Livmore Realtors home"><Logo /></Link>
         <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-8 text-[0.8rem] tracking-wide text-pearl/80">
-            {NAV.map((n) => <li key={n.label}>{n.label === "About" ? <Link to="/about" aria-current={pathname === "/about" ? "page" : undefined} className={`transition-colors hover:text-champagne ${pathname === "/about" ? "border-b border-champagne pb-2" : ""}`}>{n.label}</Link> : <a href={n.href} className="transition-colors hover:text-champagne">{n.label}</a>}</li>)}
+            {NAV.map((n) => <li key={n.label}>{n.label === "About" || n.label === "Services" ? <Link to={n.label === "About" ? "/about" : "/services"} aria-current={pathname === n.href ? "page" : undefined} className={`transition-colors hover:text-champagne ${pathname === n.href ? "border-b border-champagne pb-2" : ""}`}>{n.label}</Link> : <a href={n.href} className="transition-colors hover:text-champagne">{n.label}</a>}</li>)}
           </ul>
         </nav>
         <div className="flex items-center gap-5">
@@ -171,7 +171,7 @@ export function Header() {
       {open && (
         <nav className="border-t border-[var(--hairline)] px-[var(--space-gutter)] pb-8 pt-4 xl:hidden">
           <ul className="space-y-1">
-            {NAV.map((n) => <li key={n.label}>{n.label === "About" ? <Link to="/about" onClick={() => setOpen(false)} aria-current={pathname === "/about" ? "page" : undefined} className={`block py-2 font-display text-3xl ${pathname === "/about" ? "text-champagne" : "text-pearl"}`}>{n.label}</Link> : <a onClick={() => setOpen(false)} href={n.href} className="block py-2 font-display text-3xl text-pearl">{n.label}</a>}</li>)}
+            {NAV.map((n) => <li key={n.label}>{n.label === "About" || n.label === "Services" ? <Link to={n.label === "About" ? "/about" : "/services"} onClick={() => setOpen(false)} aria-current={pathname === n.href ? "page" : undefined} className={`block py-2 font-display text-3xl ${pathname === n.href ? "text-champagne" : "text-pearl"}`}>{n.label}</Link> : <a onClick={() => setOpen(false)} href={n.href} className="block py-2 font-display text-3xl text-pearl">{n.label}</a>}</li>)}
           </ul>
         </nav>
       )}
