@@ -9,3 +9,8 @@
 - [x] Add selected-service consultation modal and explicit WhatsApp contact handoff.
 - [x] Add process, proof band and final call to action with honest placeholders.
 - [x] Test desktop/mobile navigation, modal validation and service context.
+
+# Investors page
+- [ ] Build private-wealth page with audience-aware offers and proof.
+- [ ] Add illustrative estimator, live world clocks and session request form.
+- [ ] Connect navigation and verify desktop/mobile flows and return rules.
