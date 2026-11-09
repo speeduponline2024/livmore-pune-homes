@@ -152,7 +152,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", f);
   }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${scrolled || open ? "glass border-x-0 border-t-0" : "border-b border-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${pathname === "/contact" ? "bg-ink border-b border-champagne/20" : scrolled || open ? "glass border-x-0 border-t-0" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between gap-6 px-[var(--space-gutter)] py-4">
         <Link to="/" aria-label="Livmore Realtors home"><Logo /></Link>
         <nav aria-label="Primary" className="hidden xl:block">

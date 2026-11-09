@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { contactSchema, consentSchema, PRIVACY_VERSION } from "@/data/contact";
-import { z } from "zod";
 
 export const getContactChallenge = createServerFn({ method: "POST" }).handler(async () => {
   const secret = process.env['SUPABASE_SERVICE_ROLE_KEY'];
