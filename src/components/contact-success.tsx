@@ -1,0 +1,7 @@
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { IconWhatsApp } from "@/components/lux";
+import { WHATSAPP } from "@/data/projects";
+export function ContactSuccess() {
+  return <div role="status" className="contact-success"><svg viewBox="0 0 64 64" className="contact-success-check" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" /><path d="m18 32 10 10 19-21" pathLength="1" /></svg><p className="eyebrow mt-7 text-champagne">Enquiry saved</p><h2 className="mt-4 text-5xl text-pearl">Thank <em className="em-gold">you.</em></h2><p className="mt-5 text-sm text-pearl/75">Your enquiry is with Livmore. Here’s what comes next.</p><ol className="mt-8 space-y-5">{["We call you", "We share verified options", "Site visit or video walkthrough"].map((text, i) => <li key={text} className="flex items-center gap-4 border-b border-champagne/20 pb-5"><span className="num text-2xl text-champagne">0{i + 1}</span><span className="text-sm text-pearl/80">{text}</span></li>)}</ol><div className="mt-8 flex flex-wrap gap-3"><Button variant="foil" size="natural" asChild><a href={WHATSAPP} target="_blank" rel="noreferrer"><IconWhatsApp />WhatsApp</a></Button><Button variant="line" size="natural" asChild><Link to="/projects">Explore Projects</Link></Button></div><Button variant="ghost" size="natural" asChild className="mt-5 px-0 text-xs text-pearl/60"><Link to="/thank-you">View confirmation page</Link></Button></div>;
+}
