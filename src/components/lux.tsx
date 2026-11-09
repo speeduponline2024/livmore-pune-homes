@@ -139,7 +139,7 @@ const NAV = [
   { label: "Projects", href: "/projects" },
   { label: "For Investors", href: "/investors" },
   { label: "Blog", href: "/#insights" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header() {
@@ -157,12 +157,12 @@ export function Header() {
         <Link to="/" aria-label="Livmore Realtors home"><Logo /></Link>
         <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-8 text-[0.8rem] tracking-wide text-pearl/80">
-            {NAV.map((n) => <li key={n.label}>{n.label === "About" || n.label === "Services" || n.label === "For Investors" ? <Link to={n.label === "About" ? "/about" : n.label === "Services" ? "/services" : "/investors"} aria-current={pathname === n.href ? "page" : undefined} className={`transition-colors hover:text-champagne ${pathname === n.href ? "border-b border-champagne pb-2" : ""}`}>{n.label}</Link> : <a href={n.href} className="transition-colors hover:text-champagne">{n.label}</a>}</li>)}
+            {NAV.map((n) => <li key={n.label}>{n.label === "About" || n.label === "Services" || n.label === "For Investors" || n.label === "Contact" ? <Link to={n.label === "About" ? "/about" : n.label === "Services" ? "/services" : n.label === "For Investors" ? "/investors" : "/contact"} aria-current={pathname === n.href ? "page" : undefined} className={`transition-colors hover:text-champagne ${pathname === n.href ? "border-b border-champagne pb-2" : ""}`}>{n.label}</Link> : <a href={n.href} className="transition-colors hover:text-champagne">{n.label}</a>}</li>)}
           </ul>
         </nav>
         <div className="flex items-center gap-5">
           <a href={`tel:${PHONE_TEL}`} className="hidden items-center gap-2 text-sm text-pearl/85 hover:text-champagne lg:flex"><IconPhone className="h-4 w-4 text-champagne" />{PHONE}</a>
-          <Magnetic className="hidden sm:inline-block"><a href="/#contact" className="btn-foil !py-3">Let's Talk</a></Magnetic>
+          <Magnetic className="hidden sm:inline-block"><Link to="/contact" className="btn-foil !py-3">Let's Talk</Link></Magnetic>
           <button className="text-pearl xl:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             <span className="block h-px w-7 bg-current" /><span className="mt-2 block h-px w-5 bg-champagne" />
           </button>
@@ -171,7 +171,7 @@ export function Header() {
       {open && (
         <nav className="border-t border-[var(--hairline)] px-[var(--space-gutter)] pb-8 pt-4 xl:hidden">
           <ul className="space-y-1">
-            {NAV.map((n) => <li key={n.label}>{n.label === "About" || n.label === "Services" || n.label === "For Investors" ? <Link to={n.label === "About" ? "/about" : n.label === "Services" ? "/services" : "/investors"} onClick={() => setOpen(false)} aria-current={pathname === n.href ? "page" : undefined} className={`block py-2 font-display text-3xl ${pathname === n.href ? "text-champagne" : "text-pearl"}`}>{n.label}</Link> : <a onClick={() => setOpen(false)} href={n.href} className="block py-2 font-display text-3xl text-pearl">{n.label}</a>}</li>)}
+            {NAV.map((n) => <li key={n.label}>{n.label === "About" || n.label === "Services" || n.label === "For Investors" || n.label === "Contact" ? <Link to={n.label === "About" ? "/about" : n.label === "Services" ? "/services" : n.label === "For Investors" ? "/investors" : "/contact"} onClick={() => setOpen(false)} aria-current={pathname === n.href ? "page" : undefined} className={`block py-2 font-display text-3xl ${pathname === n.href ? "text-champagne" : "text-pearl"}`}>{n.label}</Link> : <a onClick={() => setOpen(false)} href={n.href} className="block py-2 font-display text-3xl text-pearl">{n.label}</a>}</li>)}
           </ul>
         </nav>
       )}
@@ -213,7 +213,7 @@ export function Footer() {
         </div>
         <div className="mt-20 flex flex-col justify-between gap-4 border-t border-[var(--hairline)] pt-6 text-xs text-pearl/55 sm:flex-row">
           <p>© {new Date().getFullYear()} Livmore Realtors LLP. All rights reserved.</p>
-          <p className="flex gap-6"><a href="#" className="hover:text-champagne">Privacy Policy</a><a href="#" className="hover:text-champagne">Terms</a></p>
+          <p className="flex gap-6"><Link to="/privacy" className="hover:text-champagne">Privacy Policy</Link><button type="button" onClick={() => window.dispatchEvent(new Event("livmore-cookie-settings"))} className="hover:text-champagne">Cookie settings</button><a href="#" className="hover:text-champagne">Terms</a></p>
         </div>
       </div>
     </footer>
