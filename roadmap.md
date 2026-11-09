@@ -14,3 +14,9 @@
 - [x] Build private-wealth page with audience-aware offers and proof.
 - [x] Add illustrative estimator, live world clocks and session request form.
 - [x] Connect navigation and verify desktop/mobile flows and return rules.
+
+# Contact page
+- [ ] Build guided Contact form, offices, map, FAQ and thank-you page.
+- [ ] Store validated enquiries privately with spam protection and consent evidence.
+- [ ] Add regional consent controls and privacy disclosures; leave unconnected tracking inactive.
+- [ ] Verify real submission, stored receipt, desktop/mobile and keyboard flow.
