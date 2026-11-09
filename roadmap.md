@@ -16,7 +16,8 @@
 - [x] Connect navigation and verify desktop/mobile flows and return rules.
 
 # Contact page
-- [ ] Build guided Contact form, offices, map, FAQ and thank-you page.
-- [ ] Store validated enquiries privately with spam protection and consent evidence.
-- [ ] Add regional consent controls and privacy disclosures; leave unconnected tracking inactive.
-- [ ] Verify real submission, stored receipt, desktop/mobile and keyboard flow.
+- [x] Build guided Contact form, offices, map, FAQ and thank-you page.
+- [x] Store validated enquiries privately with spam protection and consent evidence.
+- [x] Add regional consent controls and privacy disclosures; leave unconnected tracking inactive.
+- [x] Verify real submission, stored receipt, desktop/mobile and keyboard flow.
+- [ ] Activate and verify Meta Lead / GA4 success measurement (blocked: no verified tracking accounts or IDs connected).
