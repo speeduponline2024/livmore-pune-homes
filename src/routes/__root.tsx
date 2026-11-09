@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer, ContactDock } from "@/components/lux";
+import { ContactConsent } from "@/components/contact-consent";
 
 function NotFoundComponent() {
   return (
@@ -143,7 +144,8 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
-      <ContactDock hideMobile={pathname.startsWith("/projects/") || pathname === "/investors"} />
+      <ContactDock hideMobile={pathname.startsWith("/projects/") || pathname === "/investors" || pathname === "/contact"} />
+      <ContactConsent />
     </QueryClientProvider>
   );
 }

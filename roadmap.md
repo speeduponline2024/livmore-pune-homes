@@ -14,3 +14,10 @@
 - [x] Build private-wealth page with audience-aware offers and proof.
 - [x] Add illustrative estimator, live world clocks and session request form.
 - [x] Connect navigation and verify desktop/mobile flows and return rules.
+
+# Contact page
+- [x] Build guided Contact form, offices, map, FAQ and thank-you page.
+- [x] Store validated enquiries privately with spam protection and consent evidence.
+- [x] Add regional consent controls and privacy disclosures; leave unconnected tracking inactive.
+- [x] Verify real submission, stored receipt, desktop/mobile and keyboard flow.
+- [ ] Activate and verify Meta Lead / GA4 success measurement (blocked: no verified tracking accounts or IDs connected).

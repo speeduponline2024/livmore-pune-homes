@@ -33,3 +33,5 @@ use the editor.
 - About uses a dedicated /about content route, shared luxury primitives and bracketed pending content in src/data/about.ts; preserves existing pages and separates unapproved claims from published facts.
 - Services uses /services with scope and audience mapping in src/data/services.ts and a service-context consultation dialog; requests hand off explicitly to WhatsApp until a persistent lead destination is connected.
 - Investors uses /investors with modelling assumptions and audience priorities in src/data/investors.ts; session requests use an explicit WhatsApp handoff and never imply a confirmed booking.
+- Contact uses shared Zod validation and a public server function with signed challenges, honeypot and durable rate limiting; enquiries and versioned privacy choices are stored privately in Cloud, never browser-only success.
+- Contact measurement remains inactive until verified provider accounts are connected; consent controls persist separate advertising/analytics evidence and never send financial enquiry contents to providers.
