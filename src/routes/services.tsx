@@ -33,6 +33,7 @@ function ServicesPage() {
   const sectionRefs = useRef(new Map<ServiceId, HTMLElement>());
   const heroImage = useRef<HTMLImageElement>(null);
   const indexRef = useRef<HTMLElement>(null);
+  const scrollFrame = useRef(0);
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -49,7 +50,7 @@ function ServicesPage() {
       });
     };
     update(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(scrollFrame.current); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
   useEffect(() => {
     const nav = indexRef.current;
@@ -58,7 +59,20 @@ function ServicesPage() {
   }, [active]);
   function goTo(id: ServiceId) {
     setActive(id);
-    sectionRefs.current.get(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    const element = sectionRefs.current.get(id);
+    if (!element) return;
+    cancelAnimationFrame(scrollFrame.current);
+    const start = window.scrollY;
+    const offset = window.innerWidth < 1024 ? 148 : 90;
+    const end = Math.max(0, start + element.getBoundingClientRect().top - offset);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { window.scrollTo({ top: end, behavior: "instant" }); return; }
+    const started = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - started) / 1000);
+      window.scrollTo({ top: start + (end - start) * (1 - Math.pow(1 - progress, 3)), behavior: "instant" });
+      if (progress < 1) scrollFrame.current = requestAnimationFrame(step);
+    };
+    scrollFrame.current = requestAnimationFrame(step);
   }
   return <div className="services-page">
     <Spotlight className="mesh grain services-hero overflow-hidden">
@@ -93,7 +107,7 @@ function ServicesPage() {
                 <p className="mt-4 font-display text-2xl leading-tight text-champagne">{s.tagline}</p>
                 {"note" in s && <p className="mt-3 text-xs text-pearl/60">{s.note}</p>}
                 <p className="eyebrow mt-9 text-pearl/55">What we offer</p>
-                <ul className="mt-4">{s.offers.map((offer, i) => { const OfferIcon = [Building2, MapPinned, FileCheck2, KeyRound, Compass][i % 5]; return <li key={offer} className="flex items-start gap-3 border-b border-champagne/15 py-4 text-sm leading-relaxed text-pearl/80"><OfferIcon className="mt-0.5 h-4 w-4 shrink-0 text-champagne" strokeWidth={1.25} /><span>{offer}</span></li>; })}</ul>
+                <ul className="mt-4">{s.offers.map((offer, i) => { const OfferIcon = [Building2, MapPinned, FileCheck2, KeyRound, Compass][i % 5] ?? Compass; return <li key={offer} className="flex items-start gap-3 border-b border-champagne/15 py-4 text-sm leading-relaxed text-pearl/80"><OfferIcon className="mt-0.5 h-4 w-4 shrink-0 text-champagne" strokeWidth={1.25} /><span>{offer}</span></li>; })}</ul>
               </div>
               <div className="arch-frame services-panel-image"><div className="arch services-placeholder relative flex aspect-[4/5] flex-col items-center justify-center gap-5 overflow-hidden">{image ? <img src={image} alt={`Illustrative ${s.short.toLowerCase()} architecture, actual service photograph pending`} width={896} height={1152} loading="lazy" className="h-full w-full object-cover" /> : <><IconArch className="h-12 w-12 text-champagne/65" /><span className="num text-7xl text-pearl/40">{s.number}</span></>}<p className="services-photo-label">[{s.short} image pending]</p></div></div>
             </div>
