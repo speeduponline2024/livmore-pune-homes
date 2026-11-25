@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import logoAsset from "@/assets/livmore-logo.webp.asset.json";
 import { PHONE, PHONE_TEL, WHATSAPP, EMAIL, RERA, formatPrice, type Project } from "@/data/projects";
 
 /* ---------- Observe-once reveal ---------- */
@@ -115,20 +116,8 @@ export const IconKey = I(<><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9m-4
 export const IconArch = I(<path d="M5 21V10a7 7 0 0 1 14 0v11M9 21v-8a3 3 0 0 1 6 0v8M3 21h18" />);
 
 /* ---------- Logo ---------- */
-export function Logo({ tone = "light" }: { tone?: "light" | "navy" }) {
-  const c = tone === "light" ? "text-pearl" : "text-navy";
-  return (
-    <span className={`flex items-center gap-2.5 ${c}`}>
-      <svg viewBox="0 0 32 32" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
-        <path d="M4 30V14a12 12 0 0 1 24 0v16" className={tone === "light" ? "stroke-champagne" : ""} />
-        <path d="M11 30V16a5 5 0 0 1 10 0v14" />
-      </svg>
-      <span className="leading-none">
-        <span className="block font-display text-xl tracking-[0.18em]">LIVMORE</span>
-        <span className="block text-[0.5rem] font-semibold tracking-[0.42em] opacity-70">REALTORS LLP</span>
-      </span>
-    </span>
-  );
+export function Logo({ tone: _tone = "light" }: { tone?: "light" | "navy" }) {
+  return <img src={logoAsset.url} alt="Livmore Realtors" width={1920} height={832} className="h-10 w-auto md:h-11" />;
 }
 
 /* ---------- Header ---------- */
@@ -328,7 +317,7 @@ export function ProjectCard({ p, tone = "light", onEnquire }: { p: Project; tone
       <Link to="/projects/$slug" params={{ slug: p.slug }} viewTransition className="arch-frame block">
         <div className="arch img-grade relative aspect-[4/5]">
           <img src={p.image} alt={`${p.name}, ${p.location}`} loading="lazy" width={896} height={1152} style={{ viewTransitionName: `project-${p.slug}` }} className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-lux)] group-hover:scale-[1.06]" />
-          <span className="chip absolute left-1/2 top-[22%] z-[2] -translate-x-1/2">{p.status}</span>
+          <span data-status={p.status} className="chip absolute left-1/2 top-[22%] z-[2] -translate-x-1/2">{p.status}</span>
           {p.sample && <span className="absolute right-4 bottom-4 z-[2] text-[0.6rem] tracking-[0.25em] text-pearl/70 uppercase">Sample listing</span>}
           <div className="absolute inset-x-0 bottom-0 z-[2] translate-y-4 p-6 text-pearl opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100">
             <p className="text-xs tracking-wider text-pearl/80">Possession · {p.possession}</p>

@@ -47,7 +47,7 @@ function ProjectPage() {
         <div className="relative z-[2] mx-auto grid max-w-[1440px] items-end gap-12 px-[var(--space-gutter)] lg:grid-cols-12">
           <div className="order-2 lg:order-1 lg:col-span-6 lg:pb-16">
             <nav aria-label="Breadcrumb" className="eyebrow text-pearl/60"><Link to="/projects" className="hover:text-champagne">Projects</Link> / {p.location}</nav>
-            <span className="chip mt-6">{p.status}</span>
+            <span data-status={p.status} className="chip mt-6">{p.status}</span>
             <Headline as="h1" className="mt-6 text-5xl md:text-7xl lg:text-8xl" lines={p.name.split(" ").length > 2 ? [p.name.split(" ").slice(0, -1).join(" "), `*${p.name.split(" ").slice(-1)[0]}*`] : [p.name]} />
             <p className="mt-5 flex items-center gap-2 text-pearl/75"><IconPin className="h-4 w-4 text-champagne" />{p.location}, Pune · {p.configLabel}</p>
             <div className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-[var(--hairline)] pt-6">
