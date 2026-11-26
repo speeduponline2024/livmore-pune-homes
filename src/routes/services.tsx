@@ -46,7 +46,7 @@ function ServicesPage() {
           if (el && el.getBoundingClientRect().top <= position) candidate = service.id;
         }
         setActive(candidate);
-        if (heroImage.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) heroImage.current.style.transform = `translateY(${Math.min(window.scrollY * 0.08, 40)}px) scale(1.12)`;
+
       });
     };
     update(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
@@ -84,7 +84,7 @@ function ServicesPage() {
           <Reveal delay={350} className="mt-8"><Magnetic><Button variant="foil" size="natural" onClick={() => setConsultation("General consultation")}>Schedule a Consultation <IconArrow /></Button></Magnetic></Reveal>
           <div className="mt-10"><p className="eyebrow mb-4 text-pearl/50">Your next move</p><div className="flex flex-wrap gap-2" role="group" aria-label="Find services for your needs">{audiences.map((a, i) => <Button key={a.label} variant="line" size="natural" aria-pressed={audience === i} onClick={() => { setAudience(i); goTo(a.target); }} className={`px-4 text-xs ${audience === i ? "border-champagne bg-champagne text-ink" : "border-champagne/25 text-pearl"}`}>{a.label}</Button>)}</div></div>
         </div>
-        <Reveal variant="clip-reveal" className="arch-frame services-hero-frame"><div className="arch relative aspect-[4/5] overflow-hidden"><img ref={heroImage} src={architecture} alt="Illustrative commercial architecture" width={896} height={1152} fetchPriority="high" className="h-full w-full scale-[1.12] object-cover" /><p className="services-photo-label">[Architectural image placeholder]</p></div></Reveal>
+        <Reveal variant="clip-reveal" className="arch-frame services-hero-frame"><div className="arch relative aspect-[4/5] overflow-hidden"><img ref={heroImage} src={architecture} alt="Illustrative commercial architecture" width={896} height={1152} fetchPriority="high" className="h-full w-full object-cover" /><p className="services-photo-label">[Architectural image placeholder]</p></div></Reveal>
       </div>
       <div className="relative z-[2] mx-auto mt-10 flex max-w-[1440px] justify-between gap-6 border-t border-champagne/20 px-[var(--space-gutter)] pt-5"><span className="eyebrow text-pearl/60">One partner. Every stage.</span><span className="eyebrow text-champagne">Explore our services ↓</span></div>
     </Spotlight>
@@ -124,7 +124,7 @@ function ServicesPage() {
       <Reveal className="mx-auto mt-14 max-w-2xl text-center"><blockquote className="font-display text-3xl leading-tight">[Approved client testimonial about end-to-end execution]</blockquote><p className="eyebrow mt-6 text-champagne">[Client name / consent pending]</p></Reveal>
       <p className="mt-8 text-center text-xs text-pearl/50">Average ROI is not a guaranteed return. [Reporting period and supporting records pending]</p>
     </Section>
-    <Spotlight id="enquire" className="surface-ink grain py-[var(--space-section)]"><div className="relative z-[2] mx-auto max-w-[1440px] px-[var(--space-gutter)] text-center"><Eyebrow>Your next chapter</Eyebrow><Headline className="mt-7 text-5xl md:text-7xl" lines={["Let's make your next move", "the *right* one."]} /><Reveal className="mt-10 flex flex-wrap justify-center gap-4"><Magnetic><Button variant="foil" size="natural" onClick={() => setConsultation("General consultation")}>Schedule a Consultation <IconArrow /></Button></Magnetic><Button asChild variant="line" size="natural"><a href={WHATSAPP} target="_blank" rel="noreferrer"><IconWhatsApp className="text-champagne" />WhatsApp</a></Button></Reveal></div></Spotlight>
+    <Spotlight id="enquire" className="premium-cta surface-ink grain py-[var(--space-section)]"><div className="relative z-[2] mx-auto max-w-[1440px] px-[var(--space-gutter)] text-center"><Eyebrow>Your next chapter</Eyebrow><Headline className="mt-7 text-5xl md:text-7xl" lines={["Let's make your next move", "the *right* one."]} /><Reveal className="mt-10 flex flex-wrap justify-center gap-4"><Magnetic><Button variant="foil" size="natural" onClick={() => setConsultation("General consultation")}>Schedule a Consultation <IconArrow /></Button></Magnetic><Button asChild variant="line" size="natural"><a href={WHATSAPP} target="_blank" rel="noreferrer"><IconWhatsApp className="text-champagne" />WhatsApp</a></Button></Reveal></div></Spotlight>
     <ServiceConsultation service={consultation} onClose={() => setConsultation(null)} />
   </div>;
 }

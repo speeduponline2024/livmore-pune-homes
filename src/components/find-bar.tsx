@@ -324,7 +324,7 @@ function BudgetPanel({ f, setF }: PP) {
           })}
         </div>
         <div className="absolute inset-x-0 bottom-3 h-px bg-pearl/20" />
-        <div className="absolute bottom-[11px] h-[3px] rounded-full bg-champagne" style={{ left: `${pct(f.lo)}%`, right: `${100 - pct(f.hi)}%` }} />
+        <div className="fb-budget-track absolute bottom-[11px] h-[3px] rounded-full bg-champagne" style={{ left: `${pct(f.lo)}%`, right: `${100 - pct(f.hi)}%` }} />
         <input aria-label="Minimum budget" aria-valuetext={inr(f.lo)} type="range" min={MIN} max={MAX} step={2} value={f.lo}
           onChange={(e) => setF((s) => ({ ...s, lo: Math.min(+e.target.value, s.hi - 20) }))} className="lux-range fb-range absolute inset-x-0 bottom-0 h-6 w-full" />
         <input aria-label="Maximum budget" aria-valuetext={inr(f.hi)} type="range" min={MIN} max={MAX} step={2} value={f.hi}

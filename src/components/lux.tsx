@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/livmore-logo.webp.asset.json";
 import { PHONE, PHONE_TEL, WHATSAPP, EMAIL, RERA, formatPrice, type Project } from "@/data/projects";
 
@@ -25,9 +26,10 @@ export function Reveal({ as: Tag = "div", className = "", children, delay = 0, v
 /** Headline with line-by-line reveal. Wrap the italic word with *word*. */
 export function Headline({ lines, as: Tag = "h2", className = "" }: { lines: string[]; as?: ElementType; className?: string }) {
   const [ref, inView] = useInView<HTMLElement>(0.2);
+  const emphasizedLines = lines.some((line) => /\*[^*]+\*/.test(line)) ? lines : lines.map((line, i) => i === lines.length - 1 ? line.replace(/(\S+?)([.!?]?)$/, "*$1*$2") : line);
   return (
     <Tag ref={ref} className={`${inView ? "in" : ""} ${className}`}>
-      {lines.map((l, i) => (
+      {emphasizedLines.map((l, i) => (
         <span key={i} className="line-mask"><span style={{ transitionDelay: `${i * 120}ms` }}>
           {l.split(/(\*[^*]+\*)/).map((part, j) => part.startsWith("*") ? <em key={j} className="em-gold">{part.slice(1, -1)}</em> : part)}
         </span></span>
@@ -65,8 +67,8 @@ export function Magnetic({ children, className = "" }: { children: ReactNode; cl
     <span
       ref={ref}
       className={`${className.includes("hidden") ? "" : "inline-block "}transition-transform duration-500 ease-[var(--ease-lux)] ${className}`}
-      onMouseMove={(e) => { const r = ref.current!.getBoundingClientRect(); ref.current!.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.25}px)`; }}
-      onMouseLeave={() => { ref.current!.style.transform = ""; }}
+      onMouseMove={(e) => { const el = ref.current; if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.25}px)`; }}
+      onMouseLeave={() => { if (ref.current) ref.current.style.transform = ""; }}
     >{children}</span>
   );
 }
@@ -98,7 +100,7 @@ export function Blueprint({ className = "" }: { className?: string }) {
 
 /* ---------- Icons (thin line, champagne) ---------- */
 const I = (d: ReactNode) => ({ className = "h-5 w-5" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>{d}</svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>{d}<circle cx="20.5" cy="3.5" r="1.5" fill="var(--livmore-lime)" stroke="none" /></svg>
 );
 export const IconPhone = I(<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" />);
 export const IconWhatsApp = I(<><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6Z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2Z" /></>);
@@ -313,13 +315,13 @@ export function LeadForm({ tone = "dark", cta = "Request a call back", source = 
 export function ProjectCard({ p, tone = "light", onEnquire }: { p: Project; tone?: "light" | "dark"; onEnquire?: () => void }) {
   const dark = tone === "dark";
   return (
-    <article className={`group ${dark ? "text-pearl" : "text-navy"}`}>
+    <article className={`project-card group ${dark ? "text-pearl" : "text-navy"}`}>
       <Link to="/projects/$slug" params={{ slug: p.slug }} viewTransition className="arch-frame block">
         <div className="arch img-grade relative aspect-[4/5]">
           <img src={p.image} alt={`${p.name}, ${p.location}`} loading="lazy" width={896} height={1152} style={{ viewTransitionName: `project-${p.slug}` }} className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-lux)] group-hover:scale-[1.06]" />
           <span data-status={p.status} className="chip absolute left-1/2 top-[22%] z-[2] -translate-x-1/2">{p.status}</span>
-          {p.sample && <span className="absolute right-4 bottom-4 z-[2] text-[0.6rem] tracking-[0.25em] text-pearl/70 uppercase">Sample listing</span>}
-          <div className="absolute inset-x-0 bottom-0 z-[2] translate-y-4 p-6 text-pearl opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100">
+          {p.sample && <span className="sample-label absolute right-4 bottom-4 z-[2] text-[0.6rem] tracking-[0.25em] text-pearl/70 uppercase">Sample listing</span>}
+          <div className="project-possession absolute inset-x-0 bottom-0 z-[2] translate-y-4 p-6 text-pearl opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100">
             <p className="text-xs tracking-wider text-pearl/80">Possession · {p.possession}</p>
           </div>
         </div>
@@ -335,7 +337,7 @@ export function ProjectCard({ p, tone = "light", onEnquire }: { p: Project; tone
         </div>
       </div>
       <div className={`mt-5 flex items-center gap-6 border-t pt-4 text-xs font-semibold tracking-widest uppercase ${dark ? "border-[var(--hairline)]" : ""}`}>
-        <Link to="/projects/$slug" params={{ slug: p.slug }} viewTransition className="flex items-center gap-2 hover:gap-3 transition-all">View Details <IconArrow className={`h-4 w-4 ${dark ? "text-champagne" : "text-champagne-deep"}`} /></Link>
+        <Button asChild variant="ghost" size="natural" className="h-12 px-0 text-primary"><Link to="/projects/$slug" params={{ slug: p.slug }} viewTransition>View Details <IconArrow className="h-4 w-4" /></Link></Button>
         {onEnquire && <button onClick={onEnquire} className="opacity-70 hover:opacity-100">Enquire</button>}
       </div>
     </article>

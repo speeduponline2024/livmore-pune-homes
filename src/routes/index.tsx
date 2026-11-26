@@ -102,7 +102,7 @@ function Personas() {
 
 function Authority() {
   return (
-    <section id="about" className="surface-navy grain relative overflow-hidden py-[var(--space-section)]">
+    <section id="about" className="brand-scutes surface-navy grain relative overflow-hidden py-[var(--space-section)]">
       <Blueprint className="-right-20 top-0 h-full w-[28rem] opacity-60" />
       <div className="relative z-[2] mx-auto max-w-[1440px] px-[var(--space-gutter)]">
         <div className="grid gap-12 border-y border-[var(--hairline)] py-14 sm:grid-cols-3">
@@ -151,21 +151,6 @@ function Featured() {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const feat = projects.filter((p) => !p.sample);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let ctx: { revert: () => void } | undefined;
-    (async () => {
-      const { gsap } = await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      gsap.registerPlugin(ScrollTrigger);
-      ctx = gsap.matchMedia();
-      (ctx as ReturnType<typeof gsap.matchMedia>).add("(min-width: 1024px)", () => {
-        const dist = () => track.current!.scrollWidth - window.innerWidth;
-        gsap.to(track.current, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: wrap.current, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true } });
-      });
-    })();
-    return () => ctx?.revert();
-  }, []);
   return (
     <Spotlight as="section" className="surface-ink grain overflow-hidden">
       <div ref={wrap} className="relative z-[2] flex min-h-screen flex-col justify-center py-24">
@@ -176,7 +161,7 @@ function Featured() {
             <Link to="/projects" className="btn-line text-pearl">All projects</Link>
           </div>
         </div>
-        <div ref={track} className="mt-16 flex gap-10 overflow-x-auto px-[var(--space-gutter)] pb-4 [scrollbar-width:none] lg:overflow-visible lg:gap-16">
+        <div ref={track} className="mt-16 flex gap-10 overflow-x-auto px-[var(--space-gutter)] pb-4 [scrollbar-width:none] lg:gap-16">
           {feat.map((p) => (
             <div key={p.slug} className="w-[78vw] shrink-0 sm:w-[46vw] lg:w-[30vw]"><ProjectCard p={p} tone="dark" /></div>
           ))}
@@ -230,7 +215,7 @@ function Services() {
 
 function InvestorBand() {
   return (
-    <Spotlight id="investors" as="section" className="surface-navy grain overflow-hidden py-[var(--space-section)]">
+    <Spotlight id="investors" as="section" className="brand-scutes surface-navy grain overflow-hidden py-[var(--space-section)]">
       <Blueprint className="-left-24 bottom-0 h-[120%] w-[30rem]" />
       <div className="relative z-[2] mx-auto max-w-[1440px] px-[var(--space-gutter)]">
         <Reveal><Eyebrow>For investors &amp; NRIs</Eyebrow></Reveal>
@@ -313,7 +298,7 @@ function Awards() {
         <p className="eyebrow text-navy">Awards &amp; recognition</p>
         <ul className="flex flex-wrap justify-center gap-x-12 gap-y-4 text-navy/80">
           {["Award title __", "Recognition __", "Industry honour __", "Media feature __"].map((a) => (
-            <li key={a} className="flex items-center gap-3 font-display text-xl"><IconArch className="h-5 w-5 text-champagne-deep" />{a}</li>
+            <li key={a} className="flex items-center gap-3 font-display text-xl"><IconArch className="rera-seal h-12 w-12 text-champagne-deep" />{a}</li>
           ))}
         </ul>
       </div>
@@ -348,7 +333,7 @@ function Insights() {
 
 function FinalCTA() {
   return (
-    <Spotlight id="contact" as="section" className="surface-navy grain overflow-hidden py-[var(--space-section)]">
+    <Spotlight id="contact" as="section" className="premium-cta surface-navy grain overflow-hidden py-[var(--space-section)]">
       <div id="enquire" className="relative z-[2] mx-auto grid max-w-[1440px] gap-14 px-[var(--space-gutter)] lg:grid-cols-2">
         <div>
           <Reveal><Eyebrow>Let's talk</Eyebrow></Reveal>

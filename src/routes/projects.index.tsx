@@ -96,7 +96,7 @@ function Projects() {
               <div className="flex justify-between text-xs text-navy/70"><span className="eyebrow">Budget</span><span className="num text-sm text-navy">{lakh(lo)} – {lakh(hi)}</span></div>
               <div className="relative mt-2 h-5">
                 <div className="absolute top-1/2 h-px w-full -translate-y-1/2 bg-border" />
-                <div className="absolute top-1/2 h-px -translate-y-1/2 bg-champagne-deep" style={{ left: `${((lo - MIN) / (MAX - MIN)) * 100}%`, right: `${100 - ((hi - MIN) / (MAX - MIN)) * 100}%` }} />
+                <div className="absolute top-1/2 h-px -translate-y-1/2 lux-budget-track bg-champagne-deep" style={{ left: `${((lo - MIN) / (MAX - MIN)) * 100}%`, right: `${100 - ((hi - MIN) / (MAX - MIN)) * 100}%` }} />
                 <input aria-label="Minimum budget" type="range" min={MIN} max={MAX} step={2} value={lo} onChange={(e) => setLo(Math.min(+e.target.value, hi - 20))} className="lux-range absolute inset-0 w-full" />
                 <input aria-label="Maximum budget" type="range" min={MIN} max={MAX} step={2} value={hi} onChange={(e) => setHi(Math.max(+e.target.value, lo + 20))} className="lux-range absolute inset-0 w-full" />
               </div>
@@ -173,7 +173,7 @@ function Projects() {
         </div>
       </section>
 
-      <Spotlight as="section" id="enquire" className="surface-ink grain py-[var(--space-section)]">
+      <Spotlight as="section" id="enquire" className="premium-cta surface-ink grain py-[var(--space-section)]">
         <div className="relative z-[2] mx-auto grid max-w-[1440px] gap-14 px-[var(--space-gutter)] lg:grid-cols-2">
           <Headline className="text-5xl md:text-6xl" lines={["Let us walk you", "*through* it."]} />
           <div className="glass rounded-sm p-8 md:p-10"><p className="eyebrow mb-6 text-champagne">Book a consultation</p><LeadForm source="projects-bottom" cta="Book a consultation" /></div>

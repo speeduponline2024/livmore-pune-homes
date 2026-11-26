@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&family=Barlow+Condensed:wght@600&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -130,7 +130,7 @@ function RootComponent() {
     let lenis: { raf: (t: number) => void; destroy: () => void } | null = null; let raf = 0;
     import("lenis").then(({ default: Lenis }) => {
       lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
-      const loop = (t: number) => { lenis!.raf(t); raf = requestAnimationFrame(loop); };
+      const loop = (t: number) => { if (!lenis) return; lenis.raf(t); raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
     });
     return () => { cancelAnimationFrame(raf); lenis?.destroy(); };
@@ -138,6 +138,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <div key={pathname} className="site-page-wipe" aria-hidden="true" />
       <Header />
       <main>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

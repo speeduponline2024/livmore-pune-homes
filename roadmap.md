@@ -21,3 +21,7 @@
 - [x] Add regional consent controls and privacy disclosures; leave unconnected tracking inactive.
 - [x] Verify real submission, stored receipt, desktop/mobile and keyboard flow.
 - [ ] Activate and verify Meta Lead / GA4 success measurement (blocked: no verified tracking accounts or IDs connected).
+# Premium light-theme refinement
+- [x] Refine shared typography, spacing, frames, cards, motifs and light motion without changing content.
+- [x] Brighten illustrative photography and verify all pages on desktop and mobile.
+- [ ] Exact turtle-outline loader (blocked: original vector logo required).

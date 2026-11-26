@@ -57,26 +57,12 @@ function AboutHero() {
 
 function Manifesto() {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let disposed = false;
-    let context: { revert: () => void } | undefined;
-    void (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
-      if (disposed || !root.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      context = gsap.context(() => {
-        gsap.fromTo(".about-manifesto-word", { opacity: 0.2 }, { opacity: 1, stagger: 0.15, ease: "none", scrollTrigger: { trigger: root.current, start: "top 80%", end: "bottom 45%", scrub: true } });
-      }, root);
-    })();
-    return () => { disposed = true; context?.revert(); };
-  }, []);
   return <Section className="bg-background">
     <div ref={root} className="grid gap-10 lg:grid-cols-12">
       <Reveal className="lg:col-span-3"><Eyebrow tone="navy">Our belief</Eyebrow><p className="mt-5 max-w-52 text-sm leading-relaxed text-muted-foreground">Clarity. In every conversation.<br />Confidence. In every decision.</p></Reveal>
       <div className="lg:col-span-9">
         <p className="font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl" aria-label="[Brand manifesto, 40–50 words]">
-          {"[Brand manifesto, 40–50 words]".split(" ").map((word, i) => <span key={i} className="about-manifesto-word" aria-hidden>{word} </span>)}
+          {"[Brand manifesto, 40–50 words]".split(" ").map((word, i) => <span key={i} className="about-manifesto-word reveal in" aria-hidden>{word} </span>)}
         </p>
         <p className="mt-8 max-w-xl border-t pt-5 text-sm leading-relaxed text-muted-foreground">[Approved statement on clarity, data-driven decisions and transparent transactions for families, investors and businesses.]</p>
       </div>
@@ -87,23 +73,6 @@ function Manifesto() {
 function Story() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let disposed = false;
-    let context: { revert: () => void } | undefined;
-    void (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
-      if (disposed || !root.current || !track.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const media = gsap.matchMedia();
-      context = media;
-      media.add("(min-width: 1024px)", () => {
-        const distance = () => Math.max(0, (track.current?.scrollWidth ?? 0) - (root.current?.clientWidth ?? 0) + 96);
-        gsap.to(track.current, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: root.current, start: "top 72px", end: () => `+=${Math.max(700, distance())}`, pin: true, scrub: 0.8, invalidateOnRefresh: true } });
-      });
-    })();
-    return () => { disposed = true; context?.revert(); };
-  }, []);
   return <section ref={root} className="surface-ink grain about-story overflow-hidden">
     <div className="relative z-[2] mx-auto max-w-[1440px] px-[var(--space-gutter)]">
       <Eyebrow>Our story</Eyebrow>
@@ -196,7 +165,7 @@ function Recognition() {
       <Eyebrow>Recognition</Eyebrow><Headline className="mt-5 text-4xl md:text-6xl" lines={["Trust, earned. *Recognition*, shared."]} />
       <div className="mt-16 grid gap-12 sm:grid-cols-3">
         {[1, 2, 3].map((n) => <Reveal as="figure" key={n} delay={n * 100} className="about-award text-center">
-          <div className="arch-frame mx-auto max-w-64"><div className="arch about-award-slot flex aspect-[4/3] items-center justify-center"><IconArch className="h-12 w-12 text-champagne/70" /></div></div>
+          <div className="mx-auto max-w-64"><div className="award-seal about-award-slot flex aspect-[4/3] items-center justify-center"><IconArch className="h-12 w-12 text-champagne/70" /></div></div>
           <figcaption className="mt-7 text-sm text-pearl/75">[Award image 0{n} pending]<span className="mt-2 block text-xs text-pearl/50">[Award title and year]</span></figcaption>
         </Reveal>)}
       </div>
@@ -240,7 +209,7 @@ function Voices() {
 }
 
 function FinalContact() {
-  return <Spotlight id="enquire" className="mesh grain overflow-hidden py-[var(--space-section)]">
+  return <Spotlight id="enquire" className="premium-cta mesh grain overflow-hidden py-[var(--space-section)]">
     <div className="relative z-[2] mx-auto max-w-[1440px] px-[var(--space-gutter)] text-center">
       <Reveal><p className="eyebrow text-champagne">A conversation, not a commitment</p></Reveal>
       <Headline className="mt-7 text-5xl md:text-7xl" lines={["Let's talk about", "your next *address*."]} />

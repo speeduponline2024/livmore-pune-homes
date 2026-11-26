@@ -114,7 +114,7 @@ function ProjectPage() {
         </div>
       </Section>
 
-      <Spotlight as="section" id="enquire" className="surface-navy grain py-[var(--space-section)]">
+      <Spotlight as="section" id="enquire" className="premium-cta surface-navy grain py-[var(--space-section)]">
         <div className="relative z-[2] mx-auto grid max-w-[1440px] gap-14 px-[var(--space-gutter)] lg:grid-cols-2">
           <div>
             <Headline className="text-5xl md:text-7xl" lines={["Schedule a", "site *visit*."]} />

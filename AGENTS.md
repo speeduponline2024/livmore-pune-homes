@@ -35,3 +35,6 @@ use the editor.
 - Investors uses /investors with modelling assumptions and audience priorities in src/data/investors.ts; session requests use an explicit WhatsApp handoff and never imply a confirmed booking.
 - Contact uses shared Zod validation and a public server function with signed challenges, honeypot and durable rate limiting; enquiries and versioned privacy choices are stored privately in Cloud, never browser-only success.
 - Contact measurement remains inactive until verified provider accounts are connected; consent controls persist separate advertising/analytics evidence and never send financial enquiry contents to providers.
+
+- Premium visual styling and page-role tokens stay in src/styles.css; shared headline emphasis, icons and project cards use lux.tsx so content and route behavior stay unchanged.
+- Use light fade/mask reveals and manually scrollable horizontal collections instead of scroll-pinned animations; this keeps navigation calm and respects reduced motion.
