@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer, ContactDock } from "@/components/lux";
+import { CustomCursor } from "@/components/editorial";
 import { ContactConsent } from "@/components/contact-consent";
 
 function NotFoundComponent() {
@@ -94,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&family=Barlow+Condensed:wght@600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&family=Barlow+Condensed:wght@600&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -147,6 +148,7 @@ function RootComponent() {
       <Footer />
       <ContactDock hideMobile={pathname.startsWith("/projects/") || pathname === "/investors" || pathname === "/contact"} />
       <ContactConsent />
+      <CustomCursor />
     </QueryClientProvider>
   );
 }

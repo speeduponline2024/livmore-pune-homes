@@ -25,3 +25,9 @@
 - [x] Refine shared typography, spacing, frames, cards, motifs and light motion without changing content.
 - [x] Brighten illustrative photography and verify all pages on desktop and mobile.
 - [ ] Exact turtle-outline loader (blocked: original vector logo required).
+
+# Quiet-luxury homepage rebuild
+- [ ] Tokens (Paper, Sand), floating pill nav, footer wordmark and seal, custom cursor.
+- [ ] Rebuild all 13 homepage sections with the signature moments.
+- [ ] Check desktop, tablet and phone; search bar, pinned scroll and forms.
+- [ ] Real testimonial wording (blocked: waiting for the client's text).

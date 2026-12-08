@@ -120,7 +120,7 @@ export function FindBar() {
       {sheet && createPortal(<Sheet {...shared} onClose={() => setSheet(false)} />, document.body)}
 
       {/* docked compact */}
-      {mounted && createPortal(<div className={`fixed inset-x-0 top-[76px] z-40 hidden px-[var(--space-gutter)] transition-all duration-500 ease-[var(--ease-lux)] md:block ${docked ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`} aria-hidden={!docked}>
+      {mounted && createPortal(<div className={`fixed inset-x-0 bottom-6 z-40 hidden px-[var(--space-gutter)] transition-all duration-500 ease-[var(--ease-lux)] md:block ${docked ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`} aria-hidden={!docked}>
         <div className="mx-auto max-w-[1100px]">
           {dockOpen ? (
             <Bar {...shared} id="dock" compact />
@@ -238,7 +238,7 @@ function Panel({ id, label, children, wide, align, onEsc }: { id: string; label:
   };
   return (
     <div id={id} role="dialog" aria-label={label} onKeyDown={onKey}
-      className={`fb-panel absolute top-[calc(100%+14px)] z-30 rounded-[18px] p-5 ${align === "right" ? "right-0" : "left-0"} ${wide ? "w-[440px]" : "w-[380px]"}`}>
+      className={`fb-panel absolute bottom-[calc(100%+14px)] z-30 rounded-[18px] p-5 ${align === "right" ? "right-0" : "left-0"} ${wide ? "w-[440px]" : "w-[380px]"}`}>
       {children}
     </div>
   );
@@ -395,17 +395,18 @@ function Sheet({ f, setF, count, loading, search, onClose }: Shared & { onClose:
 function TrustRow() {
   const items = [
     { I: IShieldCheck, n: "", t: "RERA Registered" },
-    { I: IChart, n: "7%", t: "Average ROI" },
+    { I: IChart, n: "7%", t: "Average ROI*" },
     { I: IGlobe, n: "80%", t: "NRI Clients" },
   ];
   return (
-    <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[0.7rem] leading-none font-semibold tracking-[0.22em] text-pearl/70 uppercase">
+    <ul className="fb-trust mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[0.7rem] leading-none font-semibold tracking-[0.22em] text-pearl/70 uppercase">
       {items.map((x, i) => (
         <li key={x.t} className="flex items-center gap-5">
           {i > 0 && <Dot />}
           <span className="flex items-center gap-2"><x.I className="h-4 w-4 text-champagne" />{x.n && <span className="text-champagne">{x.n}</span>}{x.t}</span>
         </li>
       ))}
+      <li className="tracking-[0.12em] normal-case">*Indicative, not guaranteed.</li>
     </ul>
   );
 }

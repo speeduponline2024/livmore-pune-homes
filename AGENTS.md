@@ -37,4 +37,6 @@ use the editor.
 - Contact measurement remains inactive until verified provider accounts are connected; consent controls persist separate advertising/analytics evidence and never send financial enquiry contents to providers.
 
 - Premium visual styling and page-role tokens stay in src/styles.css; shared headline emphasis, icons and project cards use lux.tsx so content and route behavior stay unchanged.
-- Use light fade/mask reveals and manually scrollable horizontal collections instead of scroll-pinned animations; this keeps navigation calm and respects reduced motion.
+- Scroll-scrubbed and pinned moments use CSS sticky stages driven by a `--p` progress variable (useScrollVar in src/components/editorial.tsx), animating only transform, opacity and clip-path; no pin-spacers, and reduced motion falls back to static or natively scrollable layouts.
+- Homepage signature pieces (seal, outline numerals, cursor, world arcs) live in src/components/editorial.tsx; lux.tsx keeps the shared header, footer, forms and cards.
+- Short lead forms (LeadForm) hand off to WhatsApp with the entered details; only the Contact page stores enquiries, so no form claims delivery it cannot make.
