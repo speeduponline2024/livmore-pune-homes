@@ -27,7 +27,8 @@
 - [ ] Exact turtle-outline loader (blocked: original vector logo required).
 
 # Quiet-luxury homepage rebuild
-- [ ] Tokens (Paper, Sand), floating pill nav, footer wordmark and seal, custom cursor.
-- [ ] Rebuild all 13 homepage sections with the signature moments.
-- [ ] Check desktop, tablet and phone; search bar, pinned scroll and forms.
+- [x] Tokens (Paper, Sand), editorial styles, daylight hero photo, custom cursor, search bar docking at the bottom.
+- [ ] Floating pill nav, footer wordmark and seal (paused: credits ran out).
+- [ ] Rebuild all 13 homepage sections with the signature moments (paused: credits ran out).
+- [ ] Check desktop, tablet and phone; search bar, pinned scroll and forms (paused: credits ran out).
 - [ ] Real testimonial wording (blocked: waiting for the client's text).
